@@ -1,3 +1,4 @@
-
+syntax
 .bash_history
 dist/
+.*

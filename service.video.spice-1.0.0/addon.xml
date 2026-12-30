@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="service.video.spice"
        name="Video Spice"
-       version="1.0.0"
+       version="1.0.3"
        provider-name="mrod">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Service add-on that overlays an animated GIF during video playback.</summary>
-        <description lang="en_GB">Runs a Kodi background service that watches video playback and shows video.spice.gif as a floating overlay while video is playing.</description>
+        <summary lang="en_GB">Shows an animated GIF during fullscreen video playback.</summary>
+        <description lang="en_GB">Runs a Kodi background service that displays video.spice.gif in the fullscreen video player.</description>
         <platform>all</platform>
         <license>MIT</license>
-        <news>v1.0.0 (2026-03-31)
-- Initial service add-on release and packaging cleanup.</news>
+        <news>v1.0.3
+- Size the centered GIF to fit the entire fullscreen player.</news>
     </extension>
 </addon>

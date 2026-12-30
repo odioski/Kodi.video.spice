@@ -1,0 +1,2 @@
+Version 1.0.3
+- Fit the centered overlay to 100% of the fullscreen player, preserving the GIF's aspect ratio.

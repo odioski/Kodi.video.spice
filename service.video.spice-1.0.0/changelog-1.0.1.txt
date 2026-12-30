@@ -1,0 +1,3 @@
+Version 1.0.1
+- Draw the animated overlay directly in the fullscreen video player.
+- Update the overlay from a single service loop and clean it up when playback or the service stops.

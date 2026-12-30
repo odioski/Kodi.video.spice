@@ -10,65 +10,49 @@ ADDON = xbmcaddon.Addon()
 ADDON_PATH = xbmcvfs.translatePath(ADDON.getAddonInfo("path"))
 GIF_PATH = os.path.join(ADDON_PATH, "video.spice.gif")
 
-OVERLAY_WIDTH = 360
-OVERLAY_HEIGHT = 360
-OVERLAY_MARGIN_X = 48
-OVERLAY_MARGIN_Y = 48
-
-
-def _screen_size():
-    width = _read_dimension("System.ScreenWidth", 1920)
-    height = _read_dimension("System.ScreenHeight", 1080)
-    return width, height
-
-
-def _read_dimension(label, fallback):
-    try:
-        return int(xbmc.getInfoLabel(label))
-    except (TypeError, ValueError):
-        return fallback
-
-
-class OverlayWindow(xbmcgui.WindowDialog):
-    def __init__(self, gif_path):
-        super().__init__()
-
-        screen_width, _ = _screen_size()
-        x_pos = max(0, screen_width - OVERLAY_WIDTH - OVERLAY_MARGIN_X)
-        y_pos = OVERLAY_MARGIN_Y
-
-        self.overlay = xbmcgui.ControlImage(
-            x_pos,
-            y_pos,
-            OVERLAY_WIDTH,
-            OVERLAY_HEIGHT,
-            gif_path,
-            colorDiffuse="FFFFFFFF",
-        )
-        self.addControl(self.overlay)
+FULLSCREEN_VIDEO_WINDOW_ID = 12005
+# A scale of 1.0 gives the GIF the full player window as its drawing area.
+OVERLAY_SCALE = 1.0
 
 
 class OverlayController:
     def __init__(self):
         self.window = None
+        self.image = None
 
     def show(self):
-        if self.window is not None:
+        if self.image is not None:
             return
 
-        if not xbmcvfs.exists(GIF_PATH):
-            xbmc.log(
-                "Video Spice: could not find overlay GIF at {}".format(GIF_PATH),
-                xbmc.LOGERROR,
-            )
+        # Attach to the player window so Kodi keeps handling playback input.
+        window = xbmcgui.Window(FULLSCREEN_VIDEO_WINDOW_ID)
+        window_width = window.getWidth()
+        window_height = window.getHeight()
+        if window_width <= 0 or window_height <= 0:
             return
 
-        self.window = OverlayWindow(GIF_PATH)
-        self.window.show()
+        width = round(window_width * OVERLAY_SCALE)
+        height = round(window_height * OVERLAY_SCALE)
+        image = xbmcgui.ControlImage(
+            (window_width - width) // 2,
+            (window_height - height) // 2,
+            width,
+            height,
+            GIF_PATH,
+            aspectRatio=2,  # Scale to fit while preserving the GIF's proportions.
+        )
+        window.addControl(image)
+        self.window = window
+        self.image = image
 
     def hide(self):
-        if self.window is None:
+        if self.image is None:
             return
 
-        self.window.close()
-        self.window = None
+        try:
+            self.window.removeControl(self.image)
+        except RuntimeError as error:
+            xbmc.log(f"Video Spice: could not remove overlay: {error}", xbmc.LOGDEBUG)
+        finally:
+            self.image = None
+            self.window = None

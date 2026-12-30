@@ -1,15 +1,13 @@
 # Video Spice
 
-Video Spice is a Kodi service add-on that loads `video.spice.gif` as an animated overlay while video playback is active.
-
-It is not a `plugin.video` add-on. A plugin is the right shape when Kodi needs a browsable media source or playable URLs. This project needs to react to any video that Kodi is already playing, so a background service is the more practical and standards-aligned add-on type.
+Video Spice is a Kodi service add-on that displays `video.spice.gif` during fullscreen video playback. Kodi starts the service automatically so it can follow playback from any source.
 
 ## What it does
 
 - Starts a background service when Kodi launches.
-- Watches for video playback events.
-- Opens a transparent dialog that draws `video.spice.gif` over the player.
-- Closes the overlay automatically when playback ends or stops.
+- Checks whether Kodi is playing a video in its fullscreen player.
+- Centers the GIF over the video and fits it to the full player window while preserving its aspect ratio.
+- Removes the overlay when playback stops or the player returns to Kodi's menus.
 
 ## Files
 
@@ -27,14 +25,14 @@ Run:
 ./tools/build-release.sh
 ```
 
-The release zip is written to `dist/service.video.spice-1.0.0.zip`.
+The release zip is written to `dist/service.video.spice-1.0.3.zip`. Use this package for installation. The older `service.vide.spice.zip` at the repository root contains extra archive data before the ZIP header.
 
 ## Install
 
 1. Build the release zip with `./tools/build-release.sh`.
-2. Install `dist/service.video.spice-1.0.0.zip` from Kodi's **Add-ons > Install from zip file** screen.
+2. Install `dist/service.video.spice-1.0.3.zip` from Kodi's **Add-ons > Install from zip file** screen.
 3. Enable the add-on if Kodi prompts you.
-4. Start any video playback to see the overlay.
+4. Start a video and switch to the fullscreen player to see the overlay.
 
 ## Standards Notes
 
@@ -45,4 +43,4 @@ The release zip is written to `dist/service.video.spice-1.0.0.zip`.
 
 ## Tuning
 
-If you want to reposition or resize the overlay, edit the constants in `resources/lib/overlay.py`.
+Change `OVERLAY_SCALE` in `resources/lib/overlay.py` to adjust the overlay size.

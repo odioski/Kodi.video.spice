@@ -1,49 +1,33 @@
 import xbmc
+import xbmcgui
+import xbmcvfs
 
-from resources.lib.overlay import OverlayController
-
-
-class OverlayPlayer(xbmc.Player):
-    def __init__(self, controller):
-        super().__init__()
-        self.controller = controller
-
-    def onAVStarted(self):
-        self._sync_overlay()
-
-    def onPlayBackStarted(self):
-        self._sync_overlay()
-
-    def onPlayBackStopped(self):
-        self.controller.hide()
-
-    def onPlayBackEnded(self):
-        self.controller.hide()
-
-    def onPlayBackError(self):
-        self.controller.hide()
-
-    def _sync_overlay(self):
-        xbmc.sleep(250)
-        if self.isPlayingVideo():
-            self.controller.show()
-        else:
-            self.controller.hide()
+from resources.lib.overlay import FULLSCREEN_VIDEO_WINDOW_ID, GIF_PATH, OverlayController
 
 
 def run():
+    if not xbmcvfs.exists(GIF_PATH):
+        xbmc.log(f"Video Spice: could not find overlay GIF at {GIF_PATH}", xbmc.LOGERROR)
+        return
+
     monitor = xbmc.Monitor()
     controller = OverlayController()
-    player = OverlayPlayer(controller)
+    player = xbmc.Player()
 
     xbmc.log("Video Spice: playback overlay service started", xbmc.LOGINFO)
 
+    # Update the overlay from one loop so playback callbacks cannot race with GUI changes.
     try:
-        while not monitor.waitForAbort(1):
-            if player.isPlayingVideo():
+        while not monitor.abortRequested():
+            if (
+                player.isPlayingVideo()
+                and xbmcgui.getCurrentWindowId() == FULLSCREEN_VIDEO_WINDOW_ID
+            ):
                 controller.show()
             else:
                 controller.hide()
+            if monitor.waitForAbort(0.25):
+                break
     finally:
         controller.hide()
         xbmc.log("Video Spice: playback overlay service stopped", xbmc.LOGINFO)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="service.video.spice"
        name="Video Spice"
-       version="1.0.3"
+       version="1.0.4"
        provider-name="mrod">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -12,7 +12,7 @@
         <description lang="en_GB">Runs a Kodi background service that displays video.spice.gif in the fullscreen video player.</description>
         <platform>all</platform>
         <license>MIT</license>
-        <news>v1.0.3
-- Size the centered GIF to fit the entire fullscreen player.</news>
+        <news>v1.0.4
+- Add an Enable overlay switch to the Video Spice settings.</news>
     </extension>
 </addon>

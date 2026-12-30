@@ -30,11 +30,12 @@ STAGE_DIR="$TMP_DIR/$ADDON_ID"
 ZIP_PATH="$DIST_DIR/$ADDON_ID-$ADDON_VERSION.zip"
 CHANGELOG_FILE="changelog-$ADDON_VERSION.txt"
 
-mkdir -p "$DIST_DIR" "$STAGE_DIR/resources/lib"
+mkdir -p "$DIST_DIR" "$STAGE_DIR/resources/lib" "$STAGE_DIR/resources/language/resource.language.en_gb"
 
 cp addon.xml service.py video.spice.gif LICENSE.txt "$STAGE_DIR/"
-cp resources/__init__.py "$STAGE_DIR/resources/"
+cp resources/__init__.py resources/settings.xml "$STAGE_DIR/resources/"
 cp resources/lib/__init__.py resources/lib/overlay.py "$STAGE_DIR/resources/lib/"
+cp resources/language/resource.language.en_gb/strings.po "$STAGE_DIR/resources/language/resource.language.en_gb/"
 
 if [[ -f "$CHANGELOG_FILE" ]]; then
     cp "$CHANGELOG_FILE" "$STAGE_DIR/"

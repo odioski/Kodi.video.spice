@@ -1,8 +1,18 @@
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
 from resources.lib.overlay import FULLSCREEN_VIDEO_WINDOW_ID, GIF_PATH, OverlayController
+
+
+class OverlayMonitor(xbmc.Monitor):
+    def __init__(self):
+        super().__init__()
+        self.onSettingsChanged()
+
+    def onSettingsChanged(self):
+        self.overlay_enabled = xbmcaddon.Addon().getSettingBool("overlay_enabled")
 
 
 def run():
@@ -10,7 +20,7 @@ def run():
         xbmc.log(f"Video Spice: could not find overlay GIF at {GIF_PATH}", xbmc.LOGERROR)
         return
 
-    monitor = xbmc.Monitor()
+    monitor = OverlayMonitor()
     controller = OverlayController()
     player = xbmc.Player()
 
@@ -20,7 +30,8 @@ def run():
     try:
         while not monitor.abortRequested():
             if (
-                player.isPlayingVideo()
+                monitor.overlay_enabled
+                and player.isPlayingVideo()
                 and xbmcgui.getCurrentWindowId() == FULLSCREEN_VIDEO_WINDOW_ID
             ):
                 controller.show()

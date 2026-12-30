@@ -1,0 +1,2 @@
+Version 1.0.4
+- Add an Enable overlay switch to the Playback settings. Changes take effect without restarting Kodi.

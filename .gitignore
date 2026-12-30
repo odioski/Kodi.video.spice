@@ -2,3 +2,4 @@ syntax
 .bash_history
 dist/
 .*
+kodi.log

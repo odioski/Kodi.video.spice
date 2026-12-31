@@ -13,3 +13,43 @@ msgstr ""
 msgctxt "#32001"
 msgid "Enable overlay"
 msgstr ""
+
+msgctxt "#32002"
+msgid "GIF rotation"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Selected spice"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Next GIF at startup"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Timed rotation"
+msgstr ""
+
+msgctxt "#32006"
+msgid "GIF folder (optional)"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Switch interval (seconds)"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Built-in spice"
+msgstr ""
+
+msgctxt "#32009"
+msgid "ELVIRA_ADD"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Film Gate"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Leave the folder empty to rotate through the built-in spices."
+msgstr ""

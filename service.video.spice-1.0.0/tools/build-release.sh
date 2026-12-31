@@ -60,7 +60,10 @@ CHANGELOG_FILE="changelog-$ADDON_VERSION.txt"
 required_files=(
     addon.xml
     service.py
-    video.spice.gif
+    next_spice.py
+    resources/media/ELVIRA_ADD.gif
+    resources/media/FILM_GATE.gif
+    resources/media/FILM_GATE.png
     icon.png
     fanart.jpg
     LICENSE.txt
@@ -68,6 +71,7 @@ required_files=(
     resources/settings.xml
     resources/lib/__init__.py
     resources/lib/overlay.py
+    resources/lib/rotation.py
     resources/language/resource.language.en_gb/strings.po
 )
 
@@ -84,11 +88,14 @@ if (( ${#missing_files[@]} > 0 )); then
     exit 1
 fi
 
-mkdir -p "$DIST_DIR" "$STAGE_DIR/resources/lib" "$STAGE_DIR/resources/language/resource.language.en_gb"
+mkdir -p "$DIST_DIR" "$STAGE_DIR/resources/lib" "$STAGE_DIR/resources/media" \
+    "$STAGE_DIR/resources/language/resource.language.en_gb"
 
-cp addon.xml service.py video.spice.gif icon.png fanart.jpg LICENSE.txt "$STAGE_DIR/"
+cp addon.xml service.py next_spice.py icon.png fanart.jpg LICENSE.txt "$STAGE_DIR/"
+cp resources/media/ELVIRA_ADD.gif resources/media/FILM_GATE.gif resources/media/FILM_GATE.png \
+    "$STAGE_DIR/resources/media/"
 cp resources/__init__.py resources/settings.xml "$STAGE_DIR/resources/"
-cp resources/lib/__init__.py resources/lib/overlay.py "$STAGE_DIR/resources/lib/"
+cp resources/lib/__init__.py resources/lib/overlay.py resources/lib/rotation.py "$STAGE_DIR/resources/lib/"
 cp resources/language/resource.language.en_gb/strings.po "$STAGE_DIR/resources/language/resource.language.en_gb/"
 
 if [[ -f "$CHANGELOG_FILE" ]]; then

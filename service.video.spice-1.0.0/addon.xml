@@ -14,7 +14,7 @@ provider-name identifies the author or provider.
 -->
 <addon id="service.video.spice"
        name="Video Spice"
-       version="1.0.6"
+       version="1.0.15"
        provider-name="mrod">
 
     <!-- Lists the add-ons required for this add-on to run. -->
@@ -36,7 +36,7 @@ provider-name identifies the author or provider.
         <summary lang="en_GB">Shows an animated GIF during fullscreen video playback.</summary>
 
         <!-- Detailed description of the add-on; lang identifies the locale. -->
-        <description lang="en_GB">Runs a Kodi background service that displays video.spice.gif in the fullscreen video player.</description>
+        <description lang="en_GB">Displays ELVIRA_ADD, Film Gate, or rotating GIFs from a selected folder during fullscreen video playback.</description>
 
         <!-- Space-delimited supported platforms; all means every Kodi platform. -->
         <platform>all</platform>
@@ -50,7 +50,34 @@ provider-name identifies the author or provider.
         </assets>
 
         <!-- Release notes describing major changes in the add-on update. -->
-        <news>v1.0.6
+        <news>v1.0.15
+- Add a shortcut for advancing to the next spice during fullscreen playback.
+
+v1.0.14
+- Rotate the bundled spices when no GIF folder is selected.
+
+v1.0.13
+- Store the bundled overlays and Film Gate icon in resources/media.
+
+v1.0.12
+- Add Film Gate as Video Spice #2 and make the bundled spices selectable in Playback settings.
+
+v1.0.11
+- Identify ELVIRA_ADD, the original animation, as Video Spice #1 in the add-on information.
+
+v1.0.10
+- Restore the original animation as the ELVIRA_ADD overlay.
+
+v1.0.9
+- Name the bundled fullscreen overlay ELVIRA_ADD.
+
+v1.0.8
+- Rotate GIFs from a selected folder at startup or on a playback timer.
+
+v1.0.7
+- Use the ELVIRA smoke animation as the fullscreen overlay.
+
+v1.0.6
 - Add the Video Spice icon and fanart to the add-on.
 
 v1.0.5

@@ -34,6 +34,60 @@ The top-level settings element uses version="1" for Kodi's structured format.
 
                 </setting>
 
+                <setting id="builtin_spice" type="integer" label="32008">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="32009">0</option>
+                            <option label="32010">1</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="integer"/>
+                </setting>
+
+                <setting id="rotation_mode" type="integer" label="32002">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="32003">0</option>
+                            <option label="32004">1</option>
+                            <option label="32005">2</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="integer"/>
+                </setting>
+
+                <setting id="rotation_folder" type="path" label="32006" help="32011">
+                    <level>0</level>
+                    <default/>
+                    <constraints>
+                        <writable>false</writable>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible" setting="rotation_mode" operator="!is">0</dependency>
+                    </dependencies>
+                    <control type="button" format="path">
+                        <heading>32006</heading>
+                    </control>
+                </setting>
+
+                <setting id="rotation_interval" type="integer" label="32007">
+                    <level>0</level>
+                    <default>30</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>3600</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible" setting="rotation_mode" operator="is">2</dependency>
+                    </dependencies>
+                    <control type="edit" format="integer"/>
+                </setting>
+
             </group>
 
         </category>

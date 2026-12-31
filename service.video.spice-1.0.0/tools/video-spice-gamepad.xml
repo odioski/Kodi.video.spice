@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<keymap>
+  <FullscreenVideo>
+    <joystick profile="game.controller.default">
+      <leftbumper>Addon.OpenSettings(service.video.spice)</leftbumper>
+      <rightbumper>RunScript(special://home/addons/service.video.spice/next_spice.py)</rightbumper>
+    </joystick>
+  </FullscreenVideo>
+</keymap>

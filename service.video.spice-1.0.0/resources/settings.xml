@@ -1,14 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+Kodi add-on settings manifest. Kodi 19 Matrix and newer use this structured
+settings format. Definitions: https://kodi.wiki/view/Add-on_settings_conversion
+-->
+
+<!--
+Settings format
+The top-level settings element uses version="1" for Kodi's structured format.
+-->
 <settings version="1">
+
+    <!-- One section per add-on; id must match the add-on id. -->
     <section id="service.video.spice">
+
+        <!-- Category groups related settings; label is a Kodi language-string id. -->
         <category id="playback" label="32000">
+
+            <!-- Replaces the old separator types and visually/organizationally groups settings. -->
             <group id="1">
+
+                <!-- Boolean setting stored under id and labeled by a language-string id. -->
                 <setting id="overlay_enabled" type="boolean" label="32001">
+
+                    <!-- Visibility level: 0 is Basic. -->
                     <level>0</level>
+
+                    <!-- Default value used when no user value is saved. -->
                     <default>true</default>
+
+                    <!-- Toggle control presents the Boolean setting as an on/off switch. -->
                     <control type="toggle"/>
+
                 </setting>
+
             </group>
+
         </category>
+
     </section>
+
 </settings>

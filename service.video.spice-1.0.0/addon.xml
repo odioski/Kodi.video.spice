@@ -1,18 +1,61 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!--
+Kodi add-on manifest: identifies the package, dependencies, extension points,
+and user-facing metadata. Definitions: https://kodi.wiki/view/Addon.xml
+-->
+
+<!--
+Root element
+id is the unique add-on identifier.
+name is the add-on name shown in Kodi.
+version is the release version used for updates.
+provider-name identifies the author or provider.
+-->
 <addon id="service.video.spice"
        name="Video Spice"
-       version="1.0.4"
+       version="1.0.6"
        provider-name="mrod">
+
+    <!-- Lists the add-ons required for this add-on to run. -->
     <requires>
+
+        <!-- Imports Kodi's Python API. The version is the minimum required API version. -->
         <import addon="xbmc.python" version="3.0.0"/>
+
     </requires>
+
+    <!-- Service extension point: Kodi starts this add-on with a Kodi user profile
+         and runs the script named by library. -->
     <extension point="xbmc.service" library="service.py"/>
+
+    <!-- Special metadata extension point that describes the add-on in Kodi's UI. -->
     <extension point="xbmc.addon.metadata">
+
+        <!-- Short, single-sentence summary; lang identifies the locale. -->
         <summary lang="en_GB">Shows an animated GIF during fullscreen video playback.</summary>
+
+        <!-- Detailed description of the add-on; lang identifies the locale. -->
         <description lang="en_GB">Runs a Kodi background service that displays video.spice.gif in the fullscreen video player.</description>
+
+        <!-- Space-delimited supported platforms; all means every Kodi platform. -->
         <platform>all</platform>
+
+        <!-- SPDX-style license identifier for the add-on. -->
         <license>MIT</license>
-        <news>v1.0.4
-- Add an Enable overlay switch to the Video Spice settings.</news>
+
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+
+        <!-- Release notes describing major changes in the add-on update. -->
+        <news>v1.0.6
+- Add the Video Spice icon and fanart to the add-on.
+
+v1.0.5
+- Validate required files and check ZIP integrity when building the release.</news>
+
     </extension>
+
 </addon>

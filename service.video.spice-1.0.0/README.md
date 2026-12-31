@@ -17,14 +17,15 @@ Video Spice is a Kodi service add-on that displays `video.spice.gif` during full
 - `resources/settings.xml`: Kodi settings for the overlay.
 - `resources/lib/overlay.py`: overlay window and GIF loader.
 - `video.spice.gif`: overlay asset used by the add-on.
+- `icon.png` and `fanart.jpg` provide the add-on artwork shown in Kodi.
 - `tools/build-release.sh`: stages a Kodi-ready zip with the correct add-on id as the archive root.
 
 ## Install in Kodi
 
-The install ZIP is at `service.video.spice-1.0.0/dist/service.video.spice-1.0.4.zip` from the repository root. If the ZIP is missing, [build it locally](#build-the-zip).
+The install ZIP is at `service.video.spice-1.0.0/dist/service.video.spice-1.0.6.zip` from the repository root. If the ZIP is missing, [build it locally](#build-the-zip).
 
 1. In Kodi, open **Add-ons > Install from zip file**.
-2. Browse to `service.video.spice-1.0.0/dist/` in your checkout and select `service.video.spice-1.0.4.zip`.
+2. Browse to `service.video.spice-1.0.0/dist/` in your checkout and select `service.video.spice-1.0.6.zip`.
 3. Wait for Kodi to confirm the installation. Enable **Video Spice** if Kodi prompts you.
 4. Play a video fullscreen to see the overlay.
 
@@ -51,7 +52,6 @@ Use the ZIP produced in `service.video.spice-1.0.0/dist/`. The older `service.vi
 - The packaged release is built as a service add-on because that matches the runtime behavior.
 - The build script excludes development clutter such as `__pycache__`, `.pyc`, and workspace files by staging only runtime files into the archive.
 - The `language` metadata tag is intentionally omitted because this add-on does not provide media content.
-- For official Kodi repository submission, you should still add `icon.png` and `fanart.jpg`, then declare them in `addon.xml` under an `<assets>` block.
 
 ## Tuning
 

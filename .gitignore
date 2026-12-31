@@ -3,3 +3,7 @@ syntax
 dist/
 .*
 kodi.log
+.aws
+./generated/images/
+.codex
+.agents
